@@ -3,13 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>植物大战僵尸 RH · 网页复刻版</title>
+<title>2027 春节特辑 · 植物大战僵尸 RH · 网页复刻版</title>
+<link rel="stylesheet" href="spring-theme.css">
 <link rel="stylesheet" href="style.css">
+<style>
+  .sf-topbar {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 96;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    pointer-events: none;
+  }
+  .sf-topbar a {
+    pointer-events: auto;
+    color: #ffe49b;
+    text-decoration: none;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 197, 82, 0.5);
+    background: rgba(43, 6, 13, 0.78);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .sf-topbar a:hover { background: rgba(168, 11, 29, 0.9); transform: translateY(-1px); }
+</style>
 </head>
 <body>
+  <div class="sf-sky" aria-hidden="true">
+    <i class="sf-spark"></i><i class="sf-spark"></i><i class="sf-spark"></i><i class="sf-spark"></i>
+    <i class="sf-spark"></i><i class="sf-spark"></i><i class="sf-spark"></i><i class="sf-spark"></i>
+  </div>
+  <div class="sf-lanterns" aria-hidden="true">
+    <div class="sf-lantern"><span class="cord"></span><span class="cap"></span><span class="body"></span><span class="char">春</span><span class="base"></span><span class="tassel"></span></div>
+    <div class="sf-lantern"><span class="cord"></span><span class="cap"></span><span class="body"></span><span class="char">福</span><span class="base"></span><span class="tassel"></span></div>
+    <div class="sf-lantern"><span class="cord"></span><span class="cap"></span><span class="body"></span><span class="char">吉</span><span class="base"></span><span class="tassel"></span></div>
+    <div class="sf-lantern"><span class="cord"></span><span class="cap"></span><span class="body"></span><span class="char">祥</span><span class="base"></span><span class="tassel"></span></div>
+  </div>
+  <div class="sf-topbar">
+    <span class="sf-ribbon" style="font-size:11px;padding:5px 12px;">🧧 2027 Spring Festival · 丁未羊年</span>
+    <a href="spring-festival.html">🏮 春节简介</a>
+    <a href="index.html">⌂ 主页</a>
+  </div>
   <div id="stage">
     <canvas id="game" width="1416" height="616"></canvas>
-    <div id="loading"><div class="load-inner"><div class="load-title">植物大战僵尸 RH</div><div class="load-sub">正在读取资源…</div><div class="bar"><i></i></div></div></div>
+    <div id="loading"><div class="load-inner"><div class="load-title">🧧 植物大战僵尸 RH</div><div class="load-sub">2027 春节特辑 · 正在读取资源…</div><div class="bar"><i></i></div></div></div>
     <div id="overlay" class="hidden">
       <div class="panel">
         <button id="panelClose" title="关闭">×</button>

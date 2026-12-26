@@ -1,0 +1,327 @@
+/* ==========================================================================
+   2027 Spring Festival · 丁未羊年 Shared Theme
+   Applied to every HTML page in A Xisihuairen's My-web
+   ========================================================================== */
+
+:root {
+  --sf-red: #d71f32;
+  --sf-red-bright: #f03a47;
+  --sf-red-deep: #8c0d1f;
+  --sf-red-dark: #2b060d;
+  --sf-red-night: #170308;
+  --sf-gold: #f5c552;
+  --sf-gold-bright: #ffe6a3;
+  --sf-gold-deep: #c8912a;
+  --sf-cream: #fff6e5;
+  --sf-ink: #3a0a12;
+  --sf-text: #fff4e2;
+  --sf-muted: rgba(255, 244, 226, 0.76);
+  --sf-card: rgba(255, 244, 226, 0.08);
+  --sf-border: rgba(245, 197, 82, 0.34);
+  --sf-shadow: 0 18px 48px rgba(0, 0, 0, 0.38);
+}
+
+/* ---------- Festive sky backdrop ---------- */
+.sf-sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.sf-sky::before,
+.sf-sky::after {
+  content: "";
+  position: absolute;
+  width: 62vw;
+  height: 62vw;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.28;
+}
+.sf-sky::before {
+  top: -22vw;
+  left: -16vw;
+  background: radial-gradient(circle, var(--sf-red-bright), transparent 68%);
+}
+.sf-sky::after {
+  bottom: -26vw;
+  right: -14vw;
+  background: radial-gradient(circle, var(--sf-gold), transparent 68%);
+}
+
+/* Gold dust drifting across the screen */
+.sf-spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--sf-gold-bright);
+  box-shadow: 0 0 10px 2px rgba(245, 197, 82, 0.65);
+  opacity: 0;
+  animation: sf-float 9s linear infinite;
+}
+.sf-spark:nth-child(1)  { left: 8%;  top: 92%; animation-delay: 0s;   animation-duration: 11s; }
+.sf-spark:nth-child(2)  { left: 19%; top: 96%; animation-delay: 2s;   animation-duration: 13s; }
+.sf-spark:nth-child(3)  { left: 31%; top: 90%; animation-delay: 4s;   animation-duration: 10s; }
+.sf-spark:nth-child(4)  { left: 44%; top: 98%; animation-delay: 1s;   animation-duration: 12s; }
+.sf-spark:nth-child(5)  { left: 57%; top: 94%; animation-delay: 5.5s; animation-duration: 9s; }
+.sf-spark:nth-child(6)  { left: 69%; top: 97%; animation-delay: 3s;   animation-duration: 14s; }
+.sf-spark:nth-child(7)  { left: 81%; top: 91%; animation-delay: 6s;   animation-duration: 11s; }
+.sf-spark:nth-child(8)  { left: 93%; top: 95%; animation-delay: 2.5s; animation-duration: 12s; }
+.sf-spark:nth-child(9)  { left: 13%; top: 95%; animation-delay: 7s;   animation-duration: 13s; width: 3px; height: 3px; }
+.sf-spark:nth-child(10) { left: 63%; top: 93%; animation-delay: 8s;   animation-duration: 10s; width: 3px; height: 3px; }
+
+@keyframes sf-float {
+  0%   { transform: translateY(0) translateX(0) scale(0.6); opacity: 0; }
+  12%  { opacity: 0.85; }
+  85%  { opacity: 0.55; }
+  100% { transform: translateY(-108vh) translateX(36px) scale(1.1); opacity: 0; }
+}
+
+/* ---------- Hanging lanterns ---------- */
+.sf-lanterns {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  right: 0;
+  height: 170px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 6vw, 110px);
+  pointer-events: none;
+  z-index: 95;
+}
+.sf-lantern {
+  position: relative;
+  width: 52px;
+  height: 80px;
+  transform-origin: top center;
+  animation: sf-sway 3.8s ease-in-out infinite alternate;
+}
+.sf-lantern:nth-child(even) { animation-duration: 4.6s; animation-delay: -1.4s; }
+.sf-lantern:nth-child(3n)   { animation-duration: 5.2s; animation-delay: -2.6s; }
+.sf-lantern:nth-child(1) { margin-left: 4vw; }
+.sf-lantern:nth-child(4) { margin-right: 4vw; }
+
+.sf-lantern .cord {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 24px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, transparent, var(--sf-gold));
+}
+.sf-lantern .cap {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 32px;
+  height: 8px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--sf-gold-deep), var(--sf-gold-bright), var(--sf-gold-deep));
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+.sf-lantern .body {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: 50px;
+  height: 56px;
+  transform: translateX(-50%);
+  border-radius: 46% 46% 44% 44% / 36% 36% 42% 42%;
+  background:
+    radial-gradient(circle at 34% 32%, rgba(255, 226, 150, 0.75), transparent 42%),
+    linear-gradient(90deg, #a30d1e 0%, #e8323d 42%, #ff5b52 52%, #d21b2c 78%, #8c0d1f 100%);
+  border: 2px solid var(--sf-gold);
+  box-shadow: 0 0 22px rgba(240, 58, 71, 0.55), inset 0 0 12px rgba(255, 220, 130, 0.3);
+}
+.sf-lantern .body::before,
+.sf-lantern .body::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  border-radius: 50%;
+  background: rgba(245, 197, 82, 0.55);
+}
+.sf-lantern .body::before { left: 14px; transform: rotate(8deg); }
+.sf-lantern .body::after  { right: 14px; transform: rotate(-8deg); }
+.sf-lantern .char {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  color: var(--sf-gold-bright);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(255, 220, 130, 0.8);
+}
+.sf-lantern .base {
+  position: absolute;
+  top: 82px;
+  left: 50%;
+  width: 30px;
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--sf-gold-deep), var(--sf-gold-bright), var(--sf-gold-deep));
+}
+.sf-lantern .tassel {
+  position: absolute;
+  top: 88px;
+  left: 50%;
+  width: 3px;
+  height: 24px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--sf-gold), rgba(245, 197, 82, 0.15));
+  border-radius: 2px;
+}
+.sf-lantern .tassel::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: -4px;
+  width: 11px;
+  height: 10px;
+  border-radius: 0 0 50% 50%;
+  background: var(--sf-gold);
+  opacity: 0.85;
+}
+
+@keyframes sf-sway {
+  from { transform: rotate(-5deg); }
+  to   { transform: rotate(5deg); }
+}
+
+/* ---------- Festival ribbon / badge ---------- */
+.sf-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(215, 31, 50, 0.28), rgba(245, 197, 82, 0.22));
+  border: 1px solid var(--sf-border);
+  color: var(--sf-gold-bright);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 22px rgba(215, 31, 50, 0.24);
+}
+
+.sf-gold-text {
+  background: linear-gradient(90deg, #fff6dd, var(--sf-gold), #fff0c2, var(--sf-gold-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Signature Spring Festival button (distinct from all other buttons) ---------- */
+.btn-festival {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: #fff8e6;
+  background: linear-gradient(135deg, #a80b1d 0%, #e02435 46%, #b81225 100%);
+  border: 2px solid var(--sf-gold);
+  box-shadow:
+    0 0 0 4px rgba(245, 197, 82, 0.14),
+    0 12px 30px rgba(215, 31, 50, 0.45),
+    inset 0 1px 0 rgba(255, 236, 180, 0.55);
+  cursor: pointer;
+  font-family: inherit;
+  overflow: hidden;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, filter 0.28s ease;
+  animation: sf-glow 2.8s ease-in-out infinite;
+}
+.btn-festival::before,
+.btn-festival::after {
+  content: "❖";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--sf-gold-bright);
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+.btn-festival::before { left: 10px; }
+.btn-festival::after  { right: 10px; }
+.btn-festival:hover {
+  transform: translateY(-4px) scale(1.03);
+  filter: brightness(1.08);
+  box-shadow:
+    0 0 0 6px rgba(245, 197, 82, 0.22),
+    0 18px 42px rgba(240, 58, 71, 0.6),
+    inset 0 1px 0 rgba(255, 236, 180, 0.75);
+}
+.btn-festival .festival-icon {
+  font-size: 1.28rem;
+  filter: drop-shadow(0 0 6px rgba(255, 230, 163, 0.7));
+}
+
+@keyframes sf-glow {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(245, 197, 82, 0.14), 0 12px 30px rgba(215, 31, 50, 0.45), inset 0 1px 0 rgba(255, 236, 180, 0.55); }
+  50%      { box-shadow: 0 0 0 6px rgba(245, 197, 82, 0.28), 0 14px 38px rgba(240, 58, 71, 0.65), inset 0 1px 0 rgba(255, 236, 180, 0.75); }
+}
+
+/* ---------- Cloud / plum-blossom ornamental divider ---------- */
+.sf-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 48px auto;
+  color: var(--sf-gold);
+  opacity: 0.75;
+}
+.sf-divider::before,
+.sf-divider::after {
+  content: "";
+  height: 1px;
+  width: min(180px, 22vw);
+  background: linear-gradient(90deg, transparent, var(--sf-gold), transparent);
+}
+
+/* ---------- Language dropdown shared festive look ---------- */
+.sf-lang-dropdown button.active {
+  background: linear-gradient(90deg, rgba(215, 31, 50, 0.45), rgba(245, 197, 82, 0.3));
+  color: var(--sf-gold-bright);
+}
+
+/* ---------- Fireworks canvas (used on the Spring Festival page) ---------- */
+.sf-fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sf-lantern, .sf-spark, .btn-festival { animation: none !important; }
+  .sf-spark { display: none; }
+}
+@media (max-width: 720px) {
+  .sf-lanterns { height: 120px; padding: 0 8px; }
+  .sf-lantern { width: 36px; height: 56px; transform: scale(0.72); transform-origin: top center; }
+  .sf-lantern:nth-child(n+5) { display: none; }
+  .btn-festival { padding: 13px 22px; font-size: 0.94rem; }
+}

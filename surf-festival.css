@@ -1,0 +1,88 @@
+/* 2027 Spring Festival · 丁未羊年 theme overrides for Chrome Surf game */
+
+#game-bg {
+  background: radial-gradient(circle at 50% 42%, #7a0e20 0%, #3a0610 55%, #1a0207 100%) !important;
+}
+#game-tint.visible {
+  background: linear-gradient(180deg, rgba(215, 31, 50, 0.42) 0%, rgba(43, 6, 13, 0.82) 100%) !important;
+}
+#ui-title, #ui-subtitle {
+  color: #ffe6a3 !important;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65), 0 0 26px rgba(245, 197, 82, 0.5) !important;
+}
+
+/* Hamburger / settings panel */
+#hamburger-container .c0125 {
+  background: #7a0d1c !important;
+  border: 2px solid #f5c552 !important;
+  box-shadow: 0 0 18px rgba(245, 197, 82, 0.4) !important;
+}
+#hamburger-container .c0125 svg path { fill: #ffe49b !important; }
+#hamburger-container .c0126 {
+  background: linear-gradient(160deg, rgba(92, 13, 28, 0.97), rgba(35, 4, 10, 0.98)) !important;
+  border: 2px solid #f5c552 !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65), 0 0 28px rgba(215, 31, 50, 0.35) !important;
+  color: #fff4e2 !important;
+}
+#hamburger-container .c0126 * { color: #ffe49b !important; }
+#hamburger-container .c0126 hr { border-color: rgba(245, 197, 82, 0.35) !important; opacity: 1; }
+#hamburger-container .c0126 button {
+  background: rgba(215, 31, 50, 0.28) !important;
+  border: 1px solid rgba(245, 197, 82, 0.45) !important;
+  color: #ffe49b !important;
+  border-radius: 8px !important;
+}
+#hamburger-container .c0126 button:hover { background: rgba(215, 31, 50, 0.55) !important; }
+#hamburger-container .c0126 .c0150,
+#hamburger-container .c0126 .c0151 {
+  background: linear-gradient(90deg, #b81225, #e02435) !important;
+  border: 1px solid #f5c552 !important;
+  font-weight: 700 !important;
+}
+#hamburger-container .c0126 .c0195 { background: #f5c552 !important; }
+#hamburger-container .c0126 .c0196 { background: #5a0a18 !important; border-color: #f5c552 !important; }
+#hamburger-container .c0126 .c0196:checked { background: #d71f32 !important; }
+
+/* Modals (how to play / credits / stats reset) */
+#modal-root button {
+  background: linear-gradient(90deg, #b81225, #e02435) !important;
+  border: 1px solid #f5c552 !important;
+  color: #ffe49b !important;
+  border-radius: 10px !important;
+}
+#modal-root [role="dialog"] {
+  background: linear-gradient(160deg, #4a0a16, #23050b) !important;
+  border: 2px solid #f5c552 !important;
+  color: #fff4e2 !important;
+}
+
+/* Keep lanterns on the left so they never overlap the top-right game menu */
+.sf-lanterns { justify-content: flex-start; gap: 56px; padding-left: 11vw; }
+
+/* Festival badge & quick links */
+.sf-topbar {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 96;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.sf-topbar a {
+  pointer-events: auto;
+  color: #ffe49b;
+  text-decoration: none;
+  font-size: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 197, 82, 0.55);
+  background: rgba(43, 6, 13, 0.82);
+  transition: background 0.2s, transform 0.2s;
+}
+.sf-topbar a:hover { background: rgba(168, 11, 29, 0.95); transform: translateY(-1px); }
+
+@media (max-width: 720px) {
+  .sf-topbar .sf-ribbon { display: none; }
+}

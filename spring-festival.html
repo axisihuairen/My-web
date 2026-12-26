@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2027 Spring Festival · 春节简介与庆祝</title>
+<link rel="stylesheet" href="spring-theme.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg-1: #2b060d;
+    --bg-2: #5a0a18;
+    --bg-3: #170308;
+    --accent: #f5c552;
+    --accent-2: #ff6b5b;
+    --text: #fff4e2;
+    --muted: rgba(255, 244, 226, 0.8);
+    --card: rgba(255, 244, 226, 0.08);
+    --border: rgba(245, 197, 82, 0.34);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", Roboto, sans-serif;
+    color: var(--text);
+    background-color: var(--bg-1);
+    background-image: linear-gradient(160deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3) 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.7;
+    position: relative;
+  }
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 16px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(43, 6, 13, 0.66);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 1.08rem;
+    letter-spacing: 0.06em;
+    background: linear-gradient(90deg, #ffe49b, #ff7a6b, #ffe49b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    white-space: nowrap;
+  }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .home-link {
+    color: #ffe49b;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+  .home-link:hover { background: rgba(215, 31, 50, 0.45); border-color: var(--accent); }
+  .lang-switch { position: relative; }
+  .lang-switch > button {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.25s;
+  }
+  .lang-switch > button:hover { border-color: var(--accent); background: rgba(245, 197, 82, 0.14); }
+  .lang-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 160px;
+    background: rgba(43, 6, 13, 0.97);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: all 0.25s ease;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    z-index: 110;
+  }
+  .lang-dropdown.show { opacity: 1; visibility: visible; transform: translateY(0); }
+  .lang-dropdown button {
+    width: 100%;
+    border: none;
+    padding: 10px 14px;
+    background: transparent;
+    border-radius: 8px;
+    text-align: left;
+    color: var(--text);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .lang-dropdown button:hover { background: rgba(245, 197, 82, 0.12); }
+  .lang-dropdown button.active {
+    background: linear-gradient(90deg, rgba(215, 31, 50, 0.45), rgba(245, 197, 82, 0.28));
+    color: var(--accent);
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 2; }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 168px 0 70px;
+    position: relative;
+  }
+  .hero .sf-ribbon { margin-bottom: 22px; }
+  .hero h1 {
+    font-size: clamp(2.3rem, 6vw, 4.6rem);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    margin-bottom: 18px;
+    background: linear-gradient(90deg, #fff6dd, #f5c552, #ff8a6b, #fff6dd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 4px 22px rgba(215, 31, 50, 0.45));
+  }
+  .hero .subtitle {
+    max-width: 780px;
+    margin: 0 auto 26px;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--muted);
+  }
+  .date-line {
+    display: inline-flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 34px;
+  }
+  .date-pill {
+    padding: 6px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255, 244, 226, 0.07);
+    color: #ffe49b;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 32px;
+  }
+  .btn-fest {
+    padding: 12px 26px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: #ffe49b;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+  }
+  .btn-fest:hover { transform: translateY(-3px); background: rgba(215, 31, 50, 0.38); box-shadow: 0 10px 26px rgba(245, 197, 82, 0.24); }
+
+  /* Countdown */
+  .countdown {
+    margin: 0 auto;
+    max-width: 640px;
+    background: linear-gradient(135deg, rgba(168, 11, 29, 0.35), rgba(245, 197, 82, 0.1));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 24px 22px;
+    box-shadow: var(--sf-shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .countdown::before {
+    content: "❖";
+    position: absolute;
+    right: 18px; top: -10px;
+    font-size: 4rem;
+    color: var(--accent);
+    opacity: 0.12;
+  }
+  .cd-title { font-size: 0.9rem; color: #ffe49b; letter-spacing: 0.1em; font-weight: 700; margin-bottom: 14px; }
+  .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .cd-cell {
+    background: rgba(23, 3, 8, 0.55);
+    border: 1px solid rgba(245, 197, 82, 0.28);
+    border-radius: 14px;
+    padding: 12px 6px;
+  }
+  .cd-num { font-size: clamp(1.5rem, 4vw, 2.3rem); font-weight: 800; color: #ffe49b; line-height: 1.15; }
+  .cd-unit { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+  .cd-done { font-size: 1.4rem; font-weight: 800; color: #ffe49b; }
+
+  /* Sections */
+  .section { padding: 70px 0; }
+  .section-head { text-align: center; margin-bottom: 42px; }
+  .section-head h2 {
+    font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+    font-weight: 800;
+    color: #ffe49b;
+    margin-bottom: 10px;
+  }
+  .section-head p { color: var(--muted); max-width: 720px; margin: 0 auto; font-size: 0.98rem; }
+
+  .intro-panel {
+    background: linear-gradient(145deg, rgba(255, 244, 226, 0.09), rgba(215, 31, 50, 0.12));
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: clamp(24px, 4vw, 44px);
+    box-shadow: var(--sf-shadow);
+  }
+  .intro-panel p { color: var(--muted); font-size: 1.04rem; margin-bottom: 18px; }
+  .intro-panel p:last-child { margin-bottom: 0; }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .fact {
+    background: rgba(23, 3, 8, 0.45);
+    border: 1px solid rgba(245, 197, 82, 0.28);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .fact .k { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.05em; }
+  .fact .v { font-size: 1.02rem; font-weight: 700; color: #ffe49b; margin-top: 4px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 24px;
+    transition: transform 0.28s, border-color 0.28s, background 0.28s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::after {
+    content: "✦";
+    position: absolute;
+    right: 18px; bottom: 8px;
+    color: var(--accent);
+    font-size: 2.2rem;
+    opacity: 0.12;
+  }
+  .card:hover { transform: translateY(-5px); border-color: var(--accent); background: rgba(245, 197, 82, 0.1); }
+  .card .icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #d71f32, #f5c552);
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(215, 31, 50, 0.35);
+  }
+  .card h3 { font-size: 1.16rem; color: #ffe49b; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 0.94rem; }
+
+  /* Timeline */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    position: relative;
+  }
+  .tl-item {
+    background: rgba(255, 244, 226, 0.07);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 16px;
+    text-align: center;
+  }
+  .tl-date {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #a80b1d, #d71f32);
+    border: 1px solid var(--accent);
+    color: #ffe49b;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .tl-item h3 { font-size: 1.04rem; color: #ffe49b; margin-bottom: 8px; }
+  .tl-item p { font-size: 0.86rem; color: var(--muted); }
+
+  /* Blessing / celebration */
+  .celebrate {
+    background: linear-gradient(145deg, rgba(168, 11, 29, 0.4), rgba(43, 6, 13, 0.85));
+    border: 2px solid var(--accent);
+    border-radius: 26px;
+    padding: clamp(26px, 5vw, 52px);
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(215, 31, 50, 0.3);
+  }
+  .click-lanterns { display: flex; justify-content: center; gap: clamp(18px, 5vw, 50px); margin: 26px 0; }
+  .big-lantern {
+    width: 78px; height: 96px;
+    border: none;
+    background: radial-gradient(circle at 34% 30%, rgba(255, 230, 163, 0.8), transparent 42%),
+                linear-gradient(90deg, #a30d1e, #f03a47 48%, #d21b2c 78%, #8c0d1f);
+    border-radius: 46% 46% 44% 44% / 36% 36% 42% 42%;
+    border: 3px solid var(--accent);
+    color: #ffe49b;
+    font-size: 30px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0 28px rgba(240, 58, 71, 0.55), inset 0 0 14px rgba(255, 220, 130, 0.35);
+    transition: transform 0.25s, box-shadow 0.25s;
+    animation: sf-sway 3.6s ease-in-out infinite alternate;
+  }
+  .big-lantern:nth-child(2) { animation-delay: -1.2s; }
+  .big-lantern:nth-child(3) { animation-delay: -2.2s; }
+  .big-lantern:hover { transform: scale(1.12); box-shadow: 0 0 42px rgba(245, 197, 82, 0.75); }
+  .blessing-box {
+    min-height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 680px;
+    margin: 20px auto 24px;
+    padding: 20px 24px;
+    border-radius: 16px;
+    background: rgba(23, 3, 8, 0.5);
+    border: 1px dashed rgba(245, 197, 82, 0.5);
+    font-size: clamp(1.05rem, 2.3vw, 1.35rem);
+    font-weight: 700;
+    color: #ffe49b;
+  }
+  .celebrate-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  footer {
+    margin-top: 60px;
+    padding: 52px 28px 36px;
+    border-top: 1px solid var(--border);
+    background: rgba(23, 3, 8, 0.6);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  footer .big-wish {
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 800;
+    color: #ffe49b;
+    margin-bottom: 10px;
+    text-shadow: 0 0 24px rgba(245, 197, 82, 0.4);
+  }
+  footer .note { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+
+  .toast {
+    position: fixed;
+    bottom: 28px; left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(43, 6, 13, 0.96);
+    border: 1px solid var(--accent);
+    color: #ffe49b;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s;
+    z-index: 200;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 860px) {
+    .timeline { grid-template-columns: repeat(2, 1fr); }
+    .timeline .tl-item:last-child { grid-column: span 2; }
+  }
+  @media (max-width: 640px) {
+    header { padding: 12px 16px; }
+    .logo { font-size: 0.9rem; }
+    .home-link { padding: 7px 11px; font-size: 0.8rem; }
+    .lang-switch > button { padding: 7px 10px; font-size: 0.8rem; }
+    .hero { padding-top: 150px; }
+    .timeline { grid-template-columns: 1fr; }
+    .timeline .tl-item:last-child { grid-column: auto; }
+    .big-lantern { width: 62px; height: 76px; font-size: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .big-lantern { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fireworks" class="sf-fireworks" aria-hidden="true"></canvas>
+<div class="sf-sky" aria-hidden="true">
+  <i class="sf-spark"></i><i class="sf-spark"></i><i class="sf-spark"></i><i class="sf-spark"></i>
+  <i class="sf-spark"></i><i class="sf-spark"></i><i class="sf-spark"></i><i class="sf-spark"></i>
+  <i class="sf-spark"></i><i class="sf-spark"></i>
+</div>
+<div class="sf-lanterns" aria-hidden="true">
+  <div class="sf-lantern"><span class="cord"></span><span class="cap"></span><span class="body"></span><span class="char">春</span><span class="base"></span><span class="tassel"></span></div>
+  <div class="sf-lantern"><span class="cord"></span><span class="cap"></span><span class="body"></span><span class="char">福</span><span class="base"></span><span class="tassel"></span></div>
+  <div class="sf-lantern"><span class="cord"></span><span class="cap"></span><span class="body"></span><span class="char">吉</span><span class="base"></span><span class="tassel"></span></div>
+  <div class="sf-lantern"><span class="cord"></span><span class="cap"></span><span class="body"></span><span class="char">祥</span><span class="base"></span><span class="tassel"></span></div>
+</div>
+
+<header>
+  <div class="logo">🧧 2027 Spring Festival</div>
+  <div class="header-right">
+    <a href="index.html" class="home-link" data-x="backHome">← Back to Home</a>
+    <div class="lang-switch">
+      <button id="langBtn">
+        <span>🌐</span>
+        <span id="currentLang">English</span>
+        <span style="font-size:0.75rem;">▾</span>
+      </button>
+      <div class="lang-dropdown sf-lang-dropdown" id="langDropdown">
+        <button data-lang="en" class="active">🇺🇸 English</button>
+        <button data-lang="zh">🇨🇳 中文</button>
+        <button data-lang="jp">🇯🇵 日本語</button>
+        <button data-lang="kr">🇰🇷 한국어</button>
+        <button data-lang="es">🇪🇸 Español</button>
+        <button data-lang="fr">🇫🇷 Français</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div><span class="sf-ribbon" data-x="ribbon">🧧 2027 Spring Festival · Year of the Goat</span></div>
+    <h1 data-x="title">Happy 2027 Spring Festival</h1>
+    <p class="subtitle" data-x="subtitle">Celebrate the Lunar New Year with lanterns, fireworks, family reunion and wishes for a bright year ahead.</p>
+    <div class="date-line">
+      <span class="date-pill" data-x="pillDate">📅 February 6, 2027</span>
+      <span class="date-pill" data-x="pillZodiac">🐐 Dingwei · Year of the Goat</span>
+      <span class="date-pill" data-x="pillEve">🥟 New Year's Eve · February 5</span>
+    </div>
+
+    <div class="countdown">
+      <div class="cd-title" data-x="cdTitle">🎉 Countdown to the 2027 Spring Festival</div>
+      <div class="cd-grid" id="cdGrid">
+        <div class="cd-cell"><div class="cd-num" id="cdDays">--</div><div class="cd-unit" data-x="cdDays">Days</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cdHours">--</div><div class="cd-unit" data-x="cdHours">Hours</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cdMins">--</div><div class="cd-unit" data-x="cdMins">Minutes</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cdSecs">--</div><div class="cd-unit" data-x="cdSecs">Seconds</div></div>
+      </div>
+      <div class="cd-done" id="cdDone" style="display:none;" data-x="cdDone">🧧 The Spring Festival is here — Happy New Year!</div>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn-festival" id="heroFireworks"><span class="festival-icon">🎆</span><span data-x="btnFireworks">Light up the fireworks</span></button>
+      <button class="btn-fest" data-x="btnBlessing">🏮 Draw a New Year blessing</button>
+    </div>
+  </section>
+
+  <div class="sf-divider" aria-hidden="true">❖</div>
+
+  <section class="section" id="intro">
+    <div class="section-head">
+      <h2 data-x="introTitle">What is the Spring Festival?</h2>
+      <p data-x="introSub">The most important traditional festival in China and across many East Asian communities.</p>
+    </div>
+    <div class="intro-panel">
+      <p data-x="introP1">The Spring Festival, also known as the Lunar New Year or "Guo Nian", marks the first day of the first lunar month. With a history of more than 4,000 years, it is a time for family reunion, gratitude to ancestors, bidding farewell to the old and welcoming the new, and praying for a harvest and good fortune.</p>
+      <p data-x="introP2">Traditions include putting up red couplets and the character "Fu" (fortune), enjoying a lavish New Year's Eve dinner, staying up late to guard the year, exchanging red envelopes, visiting relatives, and lighting lanterns and fireworks. Red and gold dominate the celebration, symbolising joy, vitality and prosperity.</p>
+      <p data-x="introP3">In 2027, the Spring Festival falls on Saturday, February 6, ushering in the Dingwei Year of the Goat. New Year's Eve is February 5 — a night when millions of families gather around the table and welcome the new year together.</p>
+      <div class="facts">
+        <div class="fact"><div class="k" data-x="factYearLabel">Festival date</div><div class="v" data-x="factYear">Feb 6, 2027 (Saturday)</div></div>
+        <div class="fact"><div class="k" data-x="factEveLabel">New Year's Eve</div><div class="v" data-x="factEveVal">Feb 5, 2027</div></div>
+        <div class="fact"><div class="k" data-x="factZodiacLabel">Chinese zodiac</div><div class="v" data-x="factZodiacVal">Dingwei · Year of the Goat</div></div>
+        <div class="fact"><div class="k" data-x="factHistoryLabel">History</div><div class="v" data-x="factHistoryVal">Over 4,000 years</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="customs">
+    <div class="section-head">
+      <h2 data-x="customsTitle">🧧 Spring Festival Traditions</h2>
+      <p data-x="customsSub">Every custom carries a warm wish for the year to come.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="icon">🧨</div><h3 data-x="c1t">Red Couplets &amp; "Fu"</h3><p data-x="c1d">Red paper couplets and diamond-shaped "Fu" characters are pasted on doors to ward off bad luck and invite good fortune; sometimes "Fu" is hung upside down, because "upside down" sounds like "arriving".</p></div>
+      <div class="card"><div class="icon">🥟</div><h3 data-x="c2t">Reunion Dinner</h3><p data-x="c2d">On New Year's Eve, families travel home for a feast. Dumplings, fish and rice cakes are served — fish for abundance, dumplings shaped like ingots for wealth, and nian'gao for rising success.</p></div>
+      <div class="card"><div class="icon">🕯</div><h3 data-x="c3t">Staying Up (Shousui)</h3><p data-x="c3d">People stay awake past midnight to "guard the year", chatting, watching the Spring Festival Gala and welcoming the first moment of the new year together.</p></div>
+      <div class="card"><div class="icon">🧧</div><h3 data-x="c4t">Red Envelopes &amp; Visits</h3><p data-x="c4d">Elders give red envelopes (hongbao) filled with lucky money to children and younger relatives. From the first day onward, people visit family and friends with greetings and gifts.</p></div>
+      <div class="card"><div class="icon">🐉</div><h3 data-x="c5t">Dragon &amp; Lion Dances</h3><p data-x="c5d">Rhythmic drums accompany colourful dragon and lion dances in streets and temples, chasing away the mythical "Nian" and bringing energy, courage and good luck.</p></div>
+      <div class="card"><div class="icon">🏮</div><h3 data-x="c6t">Lanterns &amp; Fireworks</h3><p data-x="c6d">Bright fireworks light up the midnight sky while red lanterns line the streets, culminating in the Lantern Festival on the 15th day of the first lunar month.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="timeline">
+    <div class="section-head">
+      <h2 data-x="timelineTitle">🗓 The New Year Journey</h2>
+      <p data-x="timelineSub">From the eighth day of the twelfth lunar month to the Lantern Festival, the celebration unfolds step by step.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-date" data-x="t1d">Laba · 12th lunar 8</span><h3 data-x="t1t">Laba Porridge</h3><p data-x="t1p">Warm eight-treasure porridge marks the beginning of the festive season.</p></div>
+      <div class="tl-item"><span class="tl-date" data-x="t2d">Xiaonian · 12th lunar 23/24</span><h3 data-x="t2t">Little New Year</h3><p data-x="t2p">Clean the house, offer sacrifices to the Kitchen God, and paste new couplets.</p></div>
+      <div class="tl-item"><span class="tl-date" data-x="t3d">Chuxi · Feb 5, 2027</span><h3 data-x="t3t">New Year's Eve</h3><p data-x="t3p">Reunion dinner, red envelopes, staying up until midnight fireworks.</p></div>
+      <div class="tl-item"><span class="tl-date" data-x="t4d">Chuyi · Feb 6, 2027</span><h3 data-x="t4t">Spring Festival Day</h3><p data-x="t4p">New clothes, family visits, greetings and the first wishes of the year.</p></div>
+      <div class="tl-item"><span class="tl-date" data-x="t5d">Yuanxiao · Feb 20, 2027</span><h3 data-x="t5t">Lantern Festival</h3><p data-x="t5p">Sweet rice dumplings, lantern riddles and glowing night markets close the festivities.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="celebrate">
+    <div class="celebrate">
+      <h2 data-x="blessTitle">🏮 Celebrate Together</h2>
+      <p data-x="blessSub">Tap a lantern to open a random 2027 New Year blessing, or launch a burst of festive fireworks!</p>
+      <div class="click-lanterns">
+        <button class="big-lantern" data-lantern="1" aria-label="Lantern 1">春</button>
+        <button class="big-lantern" data-lantern="2" aria-label="Lantern 2">福</button>
+        <button class="big-lantern" data-lantern="3" aria-label="Lantern 3">吉</button>
+      </div>
+      <div class="blessing-box" id="blessingBox" data-x="blessHint">✨ Click a lantern to receive your blessing…</div>
+      <div class="celebrate-actions">
+        <button class="btn-festival" id="drawBtn"><span class="festival-icon">🧧</span><span data-x="drawBtn">Draw another blessing</span></button>
+        <button class="btn-fest" id="copyBtn" data-x="copyBtn">📋 Copy blessing</button>
+        <button class="btn-fest" id="fireworksBtn" data-x="btnFireworks">🎆 Light up the fireworks</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="big-wish" data-x="bigWish">🧧 新春快乐 · 恭喜发财 · 万事如意</div>
+  <div class="note" data-x="footerNote">2027 Spring Festival · Dingwei Year of the Goat · Made with joy by A Xisihuairen</div>
+  <a href="index.html" class="btn-fest" data-x="backHome">← Back to Home</a>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const DEFAULT_TEXT = {
+    ribbon: "🧧 2027 Spring Festival · Year of the Goat",
+    title: "Happy 2027 Spring Festival",
+    subtitle: "Celebrate the Lunar New Year with lanterns, fireworks, family reunion and wishes for a bright year ahead.",
+    pillDate: "📅 February 6, 2027",
+    pillZodiac: "🐐 Dingwei · Year of the Goat",
+    pillEve: "🥟 New Year's Eve · February 5",
+    cdTitle: "🎉 Countdown to the 2027 Spring Festival",
+    cdDays: "Days", cdHours: "Hours", cdMins: "Minutes", cdSecs: "Seconds",
+    cdDone: "🧧 The Spring Festival is here — Happy New Year!",
+    btnFireworks: "Light up the fireworks",
+    btnBlessing: "🏮 Draw a New Year blessing",
+    backHome: "← Back to Home",
+    introTitle: "What is the Spring Festival?",
+    introSub: "The most important traditional festival in China and across many East Asian communities.",
+    introP1: "The Spring Festival, also known as the Lunar New Year or \"Guo Nian\", marks the first day of the first lunar month. With a history of more than 4,000 years, it is a time for family reunion, gratitude to ancestors, bidding farewell to the old and welcoming the new, and praying for a harvest and good fortune.",
+    introP2: "Traditions include putting up red couplets and the character \"Fu\" (fortune), enjoying a lavish New Year's Eve dinner, staying up late to guard the year, exchanging red envelopes, visiting relatives, and lighting lanterns and fireworks. Red and gold dominate the celebration, symbolising joy, vitality and prosperity.",
+    introP3: "In 2027, the Spring Festival falls on Saturday, February 6, ushering in the Dingwei Year of the Goat. New Year's Eve is February 5 — a night when millions of families gather around the table and welcome the new year together.",
+    factYearLabel: "Festival date", factYear: "Feb 6, 2027 (Saturday)",
+    factEveLabel: "New Year's Eve", factEveVal: "Feb 5, 2027",
+    factZodiacLabel: "Chinese zodiac", factZodiacVal: "Dingwei · Year of the Goat",
+    factHistoryLabel: "History", factHistoryVal: "Over 4,000 years",
+    customsTitle: "🧧 Spring Festival Traditions",
+    customsSub: "Every custom carries a warm wish for the year to come.",
+    c1t: "Red Couplets & \"Fu\"", c1d: "Red paper couplets and diamond-shaped \"Fu\" characters are pasted on doors to ward off bad luck and invite good fortune; sometimes \"Fu\" is hung upside down, because \"upside down\" sounds like \"arriving\".",
+    c2t: "Reunion Dinner", c2d: "On New Year's Eve, families travel home for a feast. Dumplings, fish and rice cakes are served — fish for abundance, dumplings shaped like ingots for wealth, and nian'gao for rising success.",
+    c3t: "Staying Up (Shousui)", c3d: "People stay awake past midnight to \"guard the year\", chatting, watching the Spring Festival Gala and welcoming the first moment of the new year together.",
+    c4t: "Red Envelopes & Visits", c4d: "Elders give red envelopes (hongbao) filled with lucky money to children and younger relatives. From the first day onward, people visit family and friends with greetings and gifts.",
+    c5t: "Dragon & Lion Dances", c5d: "Rhythmic drums accompany colourful dragon and lion dances in streets and temples, chasing away the mythical \"Nian\" and bringing energy, courage and good luck.",
+    c6t: "Lanterns & Fireworks", c6d: "Bright fireworks light up the midnight sky while red lanterns line the streets, culminating in the Lantern Festival on the 15th day of the first lunar month.",
+    timelineTitle: "🗓 The New Year Journey",
+    timelineSub: "From the eighth day of the twelfth lunar month to the Lantern Festival, the celebration unfolds step by step.",
+    t1d: "Laba · 12th lunar 8", t1t: "Laba Porridge", t1p: "Warm eight-treasure porridge marks the beginning of the festive season.",
+    t2d: "Xiaonian · 12th lunar 23/24", t2t: "Little New Year", t2p: "Clean the house, offer sacrifices to the Kitchen God, and paste new couplets.",
+    t3d: "Chuxi · Feb 5, 2027", t3t: "New Year's Eve", t3p: "Reunion dinner, red envelopes, staying up until midnight fireworks.",
+    t4d: "Chuyi · Feb 6, 2027", t4t: "Spring Festival Day", t4p: "New clothes, family visits, greetings and the first wishes of the year.",
+    t5d: "Yuanxiao · Feb 20, 2027", t5t: "Lantern Festival", t5p: "Sweet rice dumplings, lantern riddles and glowing night markets close the festivities.",
+    blessTitle: "🏮 Celebrate Together",
+    blessSub: "Tap a lantern to open a random 2027 New Year blessing, or launch a burst of festive fireworks!",
+    blessHint: "✨ Click a lantern to receive your blessing…",
+    drawBtn: "Draw another blessing",
+    copyBtn: "📋 Copy blessing",
+    bigWish: "🧧 新春快乐 · 恭喜发财 · 万事如意",
+    footerNote: "2027 Spring Festival · Dingwei Year of the Goat · Made with joy by A Xisihuairen",
+    copied: "✓ Blessing copied!",
+    noBlessing: "Tap a lantern first to receive a blessing!"
+  };
+
+  const translations = {
+    en: DEFAULT_TEXT,
+    zh: {
+      ribbon: "🧧 2027 春节 · 丁未羊年",
+      title: "2027 新春快乐",
+      subtitle: "灯笼高挂、烟花绽放、阖家团圆，一起迎接农历丁未羊年的美好新篇。",
+      pillDate: "📅 2027年2月6日 星期六",
+      pillZodiac: "🐐 丁未羊年",
+      pillEve: "🥟 除夕 · 2月5日",
+      cdTitle: "🎉 距离 2027 年春节还有",
+      cdDays: "天", cdHours: "时", cdMins: "分", cdSecs: "秒",
+      cdDone: "🧧 春节到啦 · 新春快乐，万事如意！",
+      btnFireworks: "点亮新春烟花",
+      btnBlessing: "🏮 抽取新年祝福",
+      backHome: "← 返回主页",
+      introTitle: "什么是春节？",
+      introSub: "中国及东亚文化圈中最隆重、最具代表性的传统节日。",
+      introP1: "春节，即农历新年，俗称“过年”，是农历正月初一。春节已有四千多年的历史，是阖家团圆、慎终追远、辞旧迎新的时刻，承载着人们祈求丰年与幸福的美好愿望。",
+      introP2: "贴春联与福字、吃年夜饭、守岁、发压岁钱、走亲访友、挂灯笼放烟花，都是春节的经典习俗。红色与金色是春节的主色调，象征喜庆、生机与兴旺。",
+      introP3: "2027 年春节为 2 月 6 日（星期六），进入丁未羊年；除夕是 2 月 5 日，万千家庭围坐一桌，共迎新春。",
+      factYearLabel: "春节日期", factYear: "2027年2月6日（周六）",
+      factEveLabel: "除夕", factEveVal: "2027年2月5日",
+      factZodiacLabel: "农历生肖", factZodiacVal: "丁未 · 羊年",
+      factHistoryLabel: "历史传承", factHistoryVal: "四千余年",
+      customsTitle: "🧧 春节传统习俗",
+      customsSub: "每一项习俗，都寄托着对新一年最温暖的期盼。",
+      c1t: "贴春联与福字", c1d: "大门贴上红纸春联与菱形“福”字，驱邪迎祥；有的地方把“福”倒着贴，取“福到了”的谐音吉意。",
+      c2t: "年夜饭", c2d: "除夕夜家人从四面八方赶回家围坐团圆。鱼寓意年年有余，饺子形似元宝寓意招财，年糕寓意步步高升。",
+      c3t: "守岁", c3d: "除夕夜不早睡，一起聊天、看春晚、等候零点钟声，守护旧岁、迎接新年第一刻。",
+      c4t: "压岁钱与拜年", c4d: "长辈把装着压岁钱的红包递给晚辈，寓意辟邪纳福；大年初一起走亲访友，互道新春吉祥。",
+      c5t: "舞龙舞狮", c5d: "锣鼓声中，彩龙与醒狮穿行街巷庙会，驱赶传说中的“年”兽，带来热闹、勇气与好运。",
+      c6t: "灯笼与烟花", c6d: "零点烟花点亮夜空，红灯笼映红街巷；喜庆一直延续到正月十五元宵节。",
+      timelineTitle: "🗓 过年时间线",
+      timelineSub: "从腊八到元宵，年味一步步升温。",
+      t1d: "腊八 · 腊月初八", t1t: "腊八粥", t1p: "一碗热气腾腾的八宝粥，拉开过年的序幕。",
+      t2d: "小年 · 腊月廿三/廿四", t2t: "祭灶扫尘", t2p: "扫尘土、祭灶神、贴春联，准备干干净净迎新年。",
+      t3d: "除夕 · 2027年2月5日", t3t: "团圆守岁", t3p: "年夜饭、发红包、守岁到零点看烟花。",
+      t4d: "初一 · 2027年2月6日", t4t: "新春开场", t4p: "穿新衣、拜新年、走亲戚，送上第一句祝福。",
+      t5d: "元宵 · 2027年2月20日", t5t: "闹元宵", t5p: "吃汤圆、猜灯谜、逛灯会，为春节画上圆满句号。",
+      blessTitle: "🏮 一起庆祝春节",
+      blessSub: "点击灯笼抽取 2027 新年祝福，或点亮一场喜庆烟花！",
+      blessHint: "✨ 点击上面的灯笼，领取你的新春祝福…",
+      drawBtn: "再抽一条祝福",
+      copyBtn: "📋 复制祝福",
+      bigWish: "🧧 新春快乐 · 恭喜发财 · 万事如意",
+      footerNote: "2027 春节 · 丁未羊年 · 由阿西四坏人带着心意制作",
+      copied: "✓ 祝福已复制！",
+      noBlessing: "先点一下灯笼领取祝福吧！"
+    },
+    jp: {
+      ribbon: "🧧 2027 春節 · 丁未の羊年",
+      title: "2027 新春快乐",
+      subtitle: "提灯を灯し、花火を打ち上げ、家族と団らんして、丁未の羊年の春節を祝いましょう。",
+      pillDate: "📅 2027年2月6日（土）",
+      pillZodiac: "🐐 丁未・羊年",
+      pillEve: "🥟 大晦日・2月5日",
+      cdTitle: "🎉 2027年春節までのカウントダウン",
+      cdDays: "日", cdHours: "時間", cdMins: "分", cdSecs: "秒",
+      cdDone: "🧧 春節がやってきました！新春快乐！",
+      btnFireworks: "花火を打ち上げる",
+      btnBlessing: "🏮 新年の運勢を引く",
+      backHome: "← ホームへ戻る",
+      introTitle: "春節って何ですか？",
+      introSub: "中国をはじめ東アジアで最も大切にされる伝統行事です。",
+      introP1: "春節は旧暦の新年、いわゆる「过年」で、旧暦1月1日にあたります。4000年以上の歴史を持ち、家族の再会、先祖への感謝、古い年を見送り新しい年を迎える意味を込めた行事です。",
+      introP2: "赤い対聯と「福」の字を貼る、除夕の夕食を囲む、夜更かしして年を守る、赤い封筒（紅包）を渡す、親戚を訪ねる、提灯と花火を楽しむなど、風習は豊かです。赤と金は喜びと繁栄の象徴です。",
+      introP3: "2027年の春節は2月6日（土）で丁未の羊年です。前日の2月5日は除夕で、多くの家族が集まり新年を迎えます。",
+      factYearLabel: "春節の日", factYear: "2027年2月6日（土）",
+      factEveLabel: "除夕", factEveVal: "2027年2月5日",
+      factZodiacLabel: "十二支", factZodiacVal: "丁未・羊年",
+      factHistoryLabel: "歴史", factHistoryVal: "4000年以上",
+      customsTitle: "🧧 春節の伝統風習",
+      customsSub: "どの風習にも、新しい一年への温かい願いが込められています。",
+      c1t: "対聯と「福」", c1d: "赤い紙に対聯や菱形の「福」を貼って厄を払い福を招きます。「福」を逆さに貼るのは「福が到着する」の語呂合わせです。",
+      c2t: "除夕の家族夕食", c2d: "大晦日には家族が集まりごちそうを囲みます。魚は「年年有余」、餃子は金塊に似て財運、もち米のケーキは「年々高く昇る」との願いを込めます。",
+      c3t: "守歳（夜更かし）", c3d: "真夜中を越えて起きて「年を守り」、会話や春節ガラを見ながら新しい年の最初を一緒に迎えます。",
+      c4t: "紅包と挨拶回り", c4d: "年長者が紅包（お年玉）を渡し、初日から親戚や友人を訪ねて新年の挨拶を交わします。",
+      c5t: "龍舞・獅子舞", c5d: "太鼓のリズムに合わせて色とりどりの龍や獅子が街を練り歩き、伝説の「年」を追い払い幸運を運びます。",
+      c6t: "提灯と花火", c6d: "真夜中の空に花火が咲き、赤い提灯が街を彩ります。祝いは旧暦1月15日の元宵節まで続きます。",
+      timelineTitle: "🗓 お正月までの道のり",
+      timelineSub: "旧暦12月8日から元宵節まで、段々と年味が濃くなります。",
+      t1d: "臘八・旧暦12/8", t1t: "臘八粥", t1p: "温かい八宝粥でお正月の準備が始まります。",
+      t2d: "小年・旧暦12/23〜24", t2t: "竈祭りと大掃除", t2p: "家を掃除し、竈の神に祈り、新しい対聯を貼ります。",
+      t3d: "除夕・2027年2月5日", t3t: "团圆と守歳", t3p: "夕食、紅包、真夜中の花火まで一緒に過ごします。",
+      t4d: "初一・2027年2月6日", t4t: "春節の幕開け", t4p: "新しい服を着て挨拶回り、最初の祝福を贈ります。",
+      t5d: "元宵・2027年2月20日", t5t: "元宵節", t5p: "汤圆、提灯の謎解き、灯会でお祝いを締めくくります。",
+      blessTitle: "🏮 一緒に春節を祝おう",
+      blessSub: "提灯をタップして2027年の祝福を引くか、花火を打ち上げましょう！",
+      blessHint: "✨ 上の提灯をタップして祝福を受け取ってください…",
+      drawBtn: "もう一度引く",
+      copyBtn: "📋 祝福をコピー",
+      bigWish: "🧧 新春快乐 · 恭喜发财 · 万事如意",
+      footerNote: "2027 春節 · 丁未の羊年 · A Xisihuairen より愛を込めて",
+      copied: "✓ 祝福をコピーしました！",
+      noBlessing: "先に提灯をタップして祝福を受け取ってください！"
+    },
+    kr: {
+      ribbon: "🧧 2027 설날 · 정미 양의 해",
+      title: "2027 새해 복 많이 받으세요",
+      subtitle: "등불을 밝히고 불꽃을 터뜨리며 가족과 함께 정미 양의 해 설날을 축하해요.",
+      pillDate: "📅 2027년 2월 6일 (토)",
+      pillZodiac: "🐐 정미 · 양의 해",
+      pillEve: "🥟 설 전날 · 2월 5일",
+      cdTitle: "🎉 2027년 설날까지 남은 시간",
+      cdDays: "일", cdHours: "시간", cdMins: "분", cdSecs: "초",
+      cdDone: "🧧 설날이 왔어요 — 새해 복 많이 받으세요!",
+      btnFireworks: "불꽃놀이 시작",
+      btnBlessing: "🏮 새해 덕담 뽑기",
+      backHome: "← 홈으로 돌아가기",
+      introTitle: "설날(춘절)이란?",
+      introSub: "중국과 동아시아에서 가장 중요하게 여기는 전통 명절입니다.",
+      introP1: "춘절은 음력 새해, 일명 '과년(过年)'으로 음력 정월 초하루를 뜻합니다. 4천 년이 넘는 역사를 지니며, 가족 재회, 조상에 대한 감사, 묵은해를 보내고 새해를 맞이하는 의미를 담고 있습니다.",
+      introP2: "붉은 대련과 '복(福)' 자 붙이기, 제석 저녁 잔치, 밤을 새워 해를 지키기, 붉은 봉투(훙바오) 나누기, 친지 방문, 등불과 불꽃놀이가 대표적 풍습입니다. 붉은색과 금색은 기쁨과 번영을 상징합니다.",
+      introP3: "2027년 설날은 2월 6일(토)이며 정미 양의 해가 시작됩니다. 전날인 2월 5일은 제석으로, 수많은 가족이 한자리에 모여 새해를 맞이합니다.",
+      factYearLabel: "설날 날짜", factYear: "2027년 2월 6일 (토)",
+      factEveLabel: "제석(除夕)", factEveVal: "2027년 2월 5일",
+      factZodiacLabel: "십이지", factZodiacVal: "정미 · 양의 해",
+      factHistoryLabel: "역사", factHistoryVal: "4천 년 이상",
+      customsTitle: "🧧 춘절의 전통 풍습",
+      customsSub: "모든 풍습에는 새해를 향한 따뜻한 소망이 담겨 있습니다.",
+      c1t: "대련과 '복' 자", c1d: "붉은 종이에 대련과 마름모꼴 '복' 자를 붙여 악운을 쫓고 복을 부릅니다. '복'을 거꾸로 붙이는 것은 '복이 도착했다'는 말장난입니다.",
+      c2t: "제석 가족 잔치", c2d: "제석 저녁에 가족이 모여 만찬을 즐깁니다. 생선은 풍요, 만두는 금괴를 닮아 재물, 찹쌀떡은 승승장구를 뜻합니다.",
+      c3t: "수세(밤 지키기)", c3d: "자정이 지나도록 깨어 있어 '해를 지키며', 이야기와 춘절 갈라 쇼를 보며 새해의 첫 순간을 함께 맞이합니다.",
+      c4t: "세뱃돈과 인사", c4d: "어른들이 붉은 봉투에 세뱃돈을 넣어 건네고, 초하루부터 친척과 친구를 찾아 새해 인사를 나눕니다.",
+      c5t: "용춤과 사자춤", c5d: "북소리에 맞춰 알록달록한 용과 사자가 거리와 사원을 누비며 전설의 '년'을 쫓아내고 행운을 가져옵니다.",
+      c6t: "등불과 불꽃", c6d: "자정의 하늘을 불꽃이 수놓고 붉은 등불이 거리를 밝히며, 축제는 정월 대보름까지 이어집니다.",
+      timelineTitle: "🗓 새해를 향한 여정",
+      timelineSub: "음력 12월 초팔일부터 원소절까지, 명절 분위기가 점점 깊어집니다.",
+      t1d: "납팔 · 음력 12/8", t1t: "납팔죽", t1p: "따뜻한 팔보죽으로 명절의 문을 엽니다.",
+      t2d: "소년 · 음력 12/23~24", t2t: "부엌신 제사와 대청소", t2p: "집을 깨끗이 치우고 부엌신에게 제사를 지낸 뒤 새 대련을 붙입니다.",
+      t3d: "제석 · 2027년 2월 5일", t3t: "재회와 수세", t3p: "가족 만찬, 세뱃돈, 자정 불꽃놀이까지 함께합니다.",
+      t4d: "초일 · 2027년 2월 6일", t4t: "새해의 시작", t4p: "새 옷을 입고 인사드리며 첫 덕담을 건넵니다.",
+      t5d: "원소 · 2027년 2월 20일", t5t: "원소절(등불축제)", t5p: "원소(찹쌀경단), 등불 수수께끼, 등불 시장으로 축제를 마무리합니다.",
+      blessTitle: "🏮 함께 축하해요",
+      blessSub: "등불을 눌러 2027년 새해 덕담을 뽑거나 불꽃을 터뜨려 보세요!",
+      blessHint: "✨ 위의 등불을 눌러 덕담을 받아보세요…",
+      drawBtn: "다른 덕담 뽑기",
+      copyBtn: "📋 덕담 복사",
+      bigWish: "🧧 新春快乐 · 恭喜发财 · 万事如意",
+      footerNote: "2027 춘절 · 정미 양의 해 · A Xisihuairen 이 정성을 담아 만들었습니다",
+      copied: "✓ 덕담을 복사했습니다!",
+      noBlessing: "먼저 등불을 눌러 덕담을 받아주세요!"
+    },
+    es: {
+      ribbon: "🧧 Año Nuevo Chino 2027 · Año de la Cabra",
+      title: "¡Feliz Año Nuevo Chino 2027!",
+      subtitle: "Celebra el Año Nuevo Lunar con farolillos, fuegos artificiales, reunión familiar y deseos de un año brillante.",
+      pillDate: "📅 6 de febrero de 2027",
+      pillZodiac: "🐐 Dingwei · Año de la Cabra",
+      pillEve: "🥟 Nochevieja china · 5 de febrero",
+      cdTitle: "🎉 Cuenta atrás para el Año Nuevo Chino 2027",
+      cdDays: "Días", cdHours: "Horas", cdMins: "Minutos", cdSecs: "Segundos",
+      cdDone: "🧧 ¡Ya llegó la Fiesta de Primavera! ¡Feliz Año Nuevo!",
+      btnFireworks: "Encender fuegos artificiales",
+      btnBlessing: "🏮 Sacar un deseo de Año Nuevo",
+      backHome: "← Volver al inicio",
+      introTitle: "¿Qué es la Fiesta de Primavera?",
+      introSub: "La festividad tradicional más importante de China y de muchas comunidades de Asia oriental.",
+      introP1: "La Fiesta de Primavera, también llamada Año Nuevo Lunar o \"Guo Nian\", marca el primer día del primer mes lunar. Con más de 4.000 años de historia, es el momento de reencontrarse en familia, honrar a los antepasados, despedir el año viejo y dar la bienvenida al nuevo.",
+      introP2: "Entre sus tradiciones están pegar pareados rojos y el carácter \"Fu\" (fortuna), compartir la cena de Nochevieja, velar hasta medianoche, intercambiar sobres rojos, visitar a los familiares y encender farolillos y fuegos artificiales. El rojo y el dorado simbolizan alegría, vitalidad y prosperidad.",
+      introP3: "En 2027, la Fiesta de Primavera cae en sábado 6 de febrero y da comienzo al Año Dingwei de la Cabra. La Nochevieja china es el 5 de febrero, cuando millones de familias se reúnen alrededor de la mesa.",
+      factYearLabel: "Fecha", factYear: "6 de febrero de 2027 (sábado)",
+      factEveLabel: "Nochevieja china", factEveVal: "5 de febrero de 2027",
+      factZodiacLabel: "Zodiaco chino", factZodiacVal: "Dingwei · Año de la Cabra",
+      factHistoryLabel: "Historia", factHistoryVal: "Más de 4.000 años",
+      customsTitle: "🧧 Tradiciones de la Fiesta de Primavera",
+      customsSub: "Cada costumbre guarda un deseo cálido para el año venidero.",
+      c1t: "Pareados rojos y \"Fu\"", c1d: "Se pegan pareados rojos y el carácter \"Fu\" en las puertas para alejar la mala suerte y atraer la fortuna; a veces se cuelga del revés, porque suena a \"la fortuna ha llegado\".",
+      c2t: "Cena de reunión", c2d: "En Nochevieja la familia vuelve a casa para un banquete: el pescado simboliza abundancia, los dumplings recuerdan a lingotes de oro y el pastel de arroz representa el ascenso.",
+      c3t: "Velar el año (Shousui)", c3d: "Se permanece despierto pasada la medianoche charlando y viendo la Gala de Primavera para recibir juntos el primer instante del año nuevo.",
+      c4t: "Sobres rojos y visitas", c4d: "Los mayores regalan sobres rojos (hongbao) con dinero de buena suerte a los jóvenes; desde el primer día se visitan familiares y amigos con saludos y regalos.",
+      c5t: "Danzas del dragón y el león", c5d: "Al ritmo de tambores, dragones y leones de colores recorren calles y templos para ahuyentar al mítico \"Nian\" y traer energía y buena fortuna.",
+      c6t: "Farolillos y fuegos artificiales", c6d: "Los fuegos artificiales iluminan el cielo de medianoche y los farolillos rojos engalanan las calles, hasta el Festival de los Faroles del día 15 del primer mes lunar.",
+      timelineTitle: "🗓 El camino hacia el Año Nuevo",
+      timelineSub: "Del octavo día del duodécimo mes lunar al Festival de los Faroles, la alegría crece paso a paso.",
+      t1d: "Laba · mes 12, día 8", t1t: "Gachas Laba", t1p: "Un cuenco caliente de gachas de ocho ingredientes abre la temporada festiva.",
+      t2d: "Xiaonian · mes 12, días 23/24", t2t: "Año Pequeño", t2p: "Se limpia la casa, se honra al dios de la cocina y se pegan nuevos pareados.",
+      t3d: "Chuxi · 5 feb 2027", t3t: "Nochevieja", t3p: "Cena familiar, sobres rojos y vigilia hasta los fuegos de medianoche.",
+      t4d: "Chuyi · 6 feb 2027", t4t: "Día del Año Nuevo", t4p: "Ropa nueva, visitas familiares y los primeros deseos del año.",
+      t5d: "Yuanxiao · 20 feb 2027", t5t: "Festival de los Faroles", t5p: "Dumplings dulces, acertijos de faroles y mercados nocturnos cierran las celebraciones.",
+      blessTitle: "🏮 Celebremos juntos",
+      blessSub: "Toca un farolillo para descubrir un deseo aleatorio de 2027 o enciende fuegos artificiales.",
+      blessHint: "✨ Toca un farolillo para recibir tu deseo…",
+      drawBtn: "Sacar otro deseo",
+      copyBtn: "📋 Copiar deseo",
+      bigWish: "🧧 新春快乐 · 恭喜发财 · 万事如意",
+      footerNote: "Fiesta de Primavera 2027 · Año de la Cabra · Hecho con alegría por A Xisihuairen",
+      copied: "✓ ¡Deseo copiado!",
+      noBlessing: "¡Toca primero un farolillo para recibir un deseo!"
+    },
+    fr: {
+      ribbon: "🧧 Nouvel An chinois 2027 · Année de la Chèvre",
+      title: "Joyeux Nouvel An chinois 2027",
+      subtitle: "Célébrez le Nouvel An lunaire avec des lanternes, des feux d'artifice, des retrouvailles en famille et des vœux pour une année lumineuse.",
+      pillDate: "📅 6 février 2027",
+      pillZodiac: "🐐 Dingwei · Année de la Chèvre",
+      pillEve: "🥟 Réveillon chinois · 5 février",
+      cdTitle: "🎉 Compte à rebours vers le Nouvel An chinois 2027",
+      cdDays: "Jours", cdHours: "Heures", cdMins: "Minutes", cdSecs: "Secondes",
+      cdDone: "🧧 La Fête du Printemps est arrivée — Joyeux Nouvel An !",
+      btnFireworks: "Allumer les feux d'artifice",
+      btnBlessing: "🏮 Tirer un vœu de Nouvel An",
+      backHome: "← Retour à l'accueil",
+      introTitle: "Qu'est-ce que la Fête du Printemps ?",
+      introSub: "La fête traditionnelle la plus importante en Chine et dans de nombreuses communautés d'Asie de l'Est.",
+      introP1: "La Fête du Printemps, aussi appelée Nouvel An lunaire ou « Guo Nian », marque le premier jour du premier mois lunaire. Avec plus de 4 000 ans d'histoire, c'est un moment de retrouvailles familiales, de gratitude envers les ancêtres, d'adieu à l'année écoulée et de prières pour une année prospère.",
+      introP2: "On y colle des couplets rouges et le caractère « Fu » (bonheur), on partage le repas du réveillon, on veille jusqu'à minuit, on échange des enveloppes rouges, on rend visite à sa famille et on allume lanternes et feux d'artifice. Le rouge et l'or symbolisent la joie, la vitalité et la prospérité.",
+      introP3: "En 2027, la Fête du Printemps tombe le samedi 6 février et ouvre l'année Dingwei de la Chèvre. Le réveillon a lieu le 5 février, soirée où des millions de familles se retrouvent autour de la table.",
+      factYearLabel: "Date", factYear: "6 février 2027 (samedi)",
+      factEveLabel: "Réveillon", factEveVal: "5 février 2027",
+      factZodiacLabel: "Zodiaque chinois", factZodiacVal: "Dingwei · Année de la Chèvre",
+      factHistoryLabel: "Histoire", factHistoryVal: "Plus de 4 000 ans",
+      customsTitle: "🧧 Traditions de la Fête du Printemps",
+      customsSub: "Chaque coutume porte un vœu chaleureux pour l'année à venir.",
+      c1t: "Couplets rouges et « Fu »", c1d: "On colle sur les portes des couplets rouges et le caractère « Fu » pour écarter le malheur et attirer la chance ; parfois à l'envers, car cela sonne comme « le bonheur arrive ».",
+      c2t: "Repas de retrouvailles", c2d: "Au réveillon, la famille se réunit pour un festin : le poisson évoque l'abondance, les ravioles ressemblent à des lingots d'or et le gâteau de riz symbolise l'ascension.",
+      c3t: "Veillée (Shousui)", c3d: "On reste éveillé après minuit pour « garder l'année », en discutant et en regardant la Gala du Printemps, afin d'accueillir ensemble le premier instant de la nouvelle année.",
+      c4t: "Enveloppes rouges et visites", c4d: "Les aînés offrent des enveloppes rouges (hongbao) aux plus jeunes ; dès le premier jour, on rend visite à ses proches avec des vœux et des cadeaux.",
+      c5t: "Danses du dragon et du lion", c5d: "Au rythme des tambours, dragons et lions colorés défilent dans les rues et les temples pour chasser le mythique « Nian » et apporter force et bonne fortune.",
+      c6t: "Lanternes et feux d'artifice", c6d: "Les feux illuminent le ciel de minuit et les lanternes rouges parent les rues, jusqu'à la Fête des Lanternes le 15e jour du premier mois lunaire.",
+      timelineTitle: "🗓 Le chemin vers la nouvelle année",
+      timelineSub: "Du 8e jour du 12e mois lunaire à la Fête des Lanternes, la joie grandit étape par étape.",
+      t1d: "Laba · 12e mois, j8", t1t: "Bouillie Laba", t1p: "Un bol chaud de bouillie aux huit ingrédients ouvre les festivités.",
+      t2d: "Xiaonian · 12e mois, j23/24", t2t: "Petite Année", t2p: "On nettoie la maison, on honore le dieu du foyer et on pose de nouveaux couplets.",
+      t3d: "Chuxi · 5 fév. 2027", t3t: "Réveillon", t3p: "Festin familial, enveloppes rouges et veillée jusqu'aux feux de minuit.",
+      t4d: "Chuyi · 6 fév. 2027", t4t: "Jour du Nouvel An", t4p: "Vêtements neufs, visites en famille et premiers vœux de l'année.",
+      t5d: "Yuanxiao · 20 fév. 2027", t5t: "Fête des Lanternes", t5p: "Boulettes de riz sucrées, énigmes de lanternes et marchés nocturnes clôturent la fête.",
+      blessTitle: "🏮 Célébrons ensemble",
+      blessSub: "Touchez une lanterne pour tirer un vœu aléatoire pour 2027, ou allumez un feu d'artifice !",
+      blessHint: "✨ Cliquez sur une lanterne pour recevoir votre vœu…",
+      drawBtn: "Tirer un autre vœu",
+      copyBtn: "📋 Copier le vœu",
+      bigWish: "🧧 新春快乐 · 恭喜发财 · 万事如意",
+      footerNote: "Fête du Printemps 2027 · Année de la Chèvre · Réalisé avec joie par A Xisihuairen",
+      copied: "✓ Vœu copié !",
+      noBlessing: "Touchez d'abord une lanterne pour recevoir un vœu !"
+    }
+  };
+
+  const blessings = {
+    en: [
+      "🧧 May the Year of the Goat bring you peace, prosperity and endless joy!",
+      "🏮 May every door welcome good fortune and every day bring a smile!",
+      "🐐 May you climb to new heights and shine in 2027!",
+      "🥟 May your family be reunited, your table full and your heart warm!",
+      "🎆 May all your wishes take flight like fireworks in the night sky!",
+      "💰 May wealth and good luck follow you throughout the new year!"
+    ],
+    zh: [
+      "🧧 祝你在丁未羊年平安顺遂、喜乐常伴、财源广进！",
+      "🏮 愿你家门纳福、日日开心、岁岁安康！",
+      "🐐 祝你如喜羊登高，2027 步步高升、前程似锦！",
+      "🥟 愿阖家团圆、餐桌丰盛、心里暖暖的！",
+      "🎆 愿你所有心愿都如烟花般璀璨绽放！",
+      "💰 愿新的一年好运连连、万事如意、恭喜发财！"
+    ],
+    jp: [
+      "🧧 丁未の羊年が、平和と繁栄と笑顔に満ちた一年になりますように！",
+      "🏮 玄関に福が訪れ、毎日が明るい日になりますように！",
+      "🐐 2027年、さらに高い場所へ一歩ずつ進めますように！",
+      "🥟 家族が集まり、食卓が豊かで、心が温かい一年を！",
+      "🎆 すべての願いが夜空の花火のように咲きますように！",
+      "💰 幸運と富が一年中ついてきますように！"
+    ],
+    kr: [
+      "🧧 정미 양의 해에 평화와 번영, 끝없는 기쁨이 가득하길!",
+      "🏮 집집마다 복이 들어오고 매일 웃음이 가득하길!",
+      "🐐 2027년에는 더 높은 곳으로 한 걸음 더 나아가길!",
+      "🥟 가족이 함께 모여 푸짐한 밥상과 따뜻한 마음을 나누길!",
+      "🎆 모든 소원이 밤하늘 불꽃처럼 화려하게 피어나길!",
+      "💰 새해 내내 행운과 재물이 함께하길!"
+    ],
+    es: [
+      "🧧 ¡Que el Año de la Cabra te traiga paz, prosperidad y alegría sin fin!",
+      "🏮 ¡Que cada puerta reciba buena fortuna y cada día una sonrisa!",
+      "🐐 ¡Que en 2027 alcances nuevas alturas y brilles con fuerza!",
+      "🥟 ¡Que tu familia esté reunida, tu mesa llena y tu corazón cálido!",
+      "🎆 ¡Que todos tus deseos estallen como fuegos artificiales!",
+      "💰 ¡Que la suerte y la abundancia te acompañen todo el año!"
+    ],
+    fr: [
+      "🧧 Que l'Année de la Chèvre t'apporte paix, prospérité et joie sans fin !",
+      "🏮 Que chaque foyer accueille la chance et que chaque jour sourie !",
+      "🐐 Qu'en 2027 tu gravisse de nouveaux sommets et rayonnes !",
+      "🥟 Que ta famille soit réunie, ta table généreuse et ton cœur chaud !",
+      "🎆 Que tous tes vœux s'épanouissent comme des feux d'artifice !",
+      "💰 Que la chance et l'abondance t'accompagnent toute l'année !"
+    ]
+  };
+
+  const langLabels = { en: "English", zh: "中文", jp: "日本語", kr: "한국어", es: "Español", fr: "Français" };
+  let currentLang = "en";
+  let currentBlessing = null;
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function applyLang(lang) {
+    currentLang = translations[lang] ? lang : "en";
+    const dict = translations[currentLang];
+    document.documentElement.lang = currentLang === "zh" ? "zh-CN" : currentLang;
+    document.getElementById("currentLang").textContent = langLabels[currentLang] || currentLang;
+    document.querySelectorAll("[data-x]").forEach(el => {
+      const k = el.getAttribute("data-x");
+      if (dict[k] !== undefined && dict[k] !== null && dict[k] !== "") el.textContent = dict[k];
+    });
+    document.querySelectorAll(".lang-dropdown button").forEach(b => {
+      b.classList.toggle("active", b.dataset.lang === currentLang);
+    });
+    if (currentBlessing !== null) {
+      document.getElementById("blessingBox").textContent = blessings[currentLang][currentBlessing];
+    }
+    try { localStorage.setItem("x_lang", currentLang); } catch (e) {}
+  }
+
+  /* ---------- Countdown to 2027-02-06 00:00:00 +08:00 ---------- */
+  const target = new Date("2027-02-06T00:00:00+08:00").getTime();
+  function updateCountdown() {
+    const diff = target - Date.now();
+    const grid = document.getElementById("cdGrid");
+    const done = document.getElementById("cdDone");
+    if (diff <= 0) {
+      grid.style.display = "none";
+      done.style.display = "block";
+      return;
+    }
+    const s = Math.floor(diff / 1000);
+    document.getElementById("cdDays").textContent = String(Math.floor(s / 86400)).padStart(2, "0");
+    document.getElementById("cdHours").textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, "0");
+    document.getElementById("cdMins").textContent = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+    document.getElementById("cdSecs").textContent = String(s % 60).padStart(2, "0");
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ---------- Fireworks canvas ---------- */
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+  const colors = ["#ffe49b", "#f5c552", "#ff6b5b", "#fff4e2", "#ff3b4e", "#ff9d6c", "#ffd166"];
+  let particles = [];
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+  function burst(x, y) {
+    const count = 44 + Math.floor(Math.random() * 28);
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.12;
+      const speed = 1.6 + Math.random() * 4.2;
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        decay: 0.011 + Math.random() * 0.012,
+        size: 1.4 + Math.random() * 2.2,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+  }
+  function celebrateFireworks() {
+    burst(canvas.width * 0.25, canvas.height * 0.28);
+    setTimeout(() => burst(canvas.width * 0.72, canvas.height * 0.22), 260);
+    setTimeout(() => burst(canvas.width * 0.5, canvas.height * 0.36), 520);
+  }
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.globalCompositeOperation = "lighter";
+    particles = particles.filter(p => p.life > 0);
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy;
+      p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.045;
+      p.life -= p.decay;
+      ctx.globalAlpha = Math.max(p.life, 0);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+    requestAnimationFrame(animate);
+  }
+  animate();
+  setInterval(() => {
+    if (!document.hidden) burst(canvas.width * (0.15 + Math.random() * 0.7), canvas.height * (0.12 + Math.random() * 0.35));
+  }, 2800);
+
+  /* ---------- Lantern blessing ---------- */
+  function drawBlessing() {
+    currentBlessing = Math.floor(Math.random() * blessings[currentLang].length);
+    document.getElementById("blessingBox").textContent = blessings[currentLang][currentBlessing];
+    burst(canvas.width * 0.5, canvas.height * 0.38);
+  }
+  document.querySelectorAll(".big-lantern").forEach(el => el.addEventListener("click", drawBlessing));
+  document.getElementById("drawBtn").addEventListener("click", drawBlessing);
+  document.getElementById("heroFireworks").addEventListener("click", celebrateFireworks);
+  document.getElementById("fireworksBtn").addEventListener("click", celebrateFireworks);
+  document.querySelector('[data-x="btnBlessing"]').addEventListener("click", () => {
+    drawBlessing();
+    document.getElementById("celebrate").scrollIntoView({ behavior: "smooth" });
+  });
+  document.getElementById("copyBtn").addEventListener("click", async () => {
+    if (currentBlessing === null) { showToast(DEFAULT_TEXT.noBlessing); return; }
+    const text = blessings[currentLang][currentBlessing];
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+    showToast(DEFAULT_TEXT.copied);
+  });
+
+  /* ---------- Language switch ---------- */
+  document.getElementById("langBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    document.getElementById("langDropdown").classList.toggle("show");
+  });
+  document.addEventListener("click", () => document.getElementById("langDropdown").classList.remove("show"));
+  document.querySelectorAll(".lang-dropdown button").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      applyLang(btn.dataset.lang);
+      document.getElementById("langDropdown").classList.remove("show");
+    });
+  });
+
+  let saved = "en";
+  try { saved = localStorage.getItem("x_lang") || "en"; } catch (e) {}
+  applyLang(translations[saved] ? saved : "en");
+</script>
+
+</body>
+</html>
